@@ -35,7 +35,7 @@ The project is being developed incrementally, with each phase introducing new ar
 
 - AWS Lambda
 - Amazon API Gateway
-- Amazon SQS *(planned)*
+- Amazon SQS _(planned)_
 
 ### Database
 
@@ -89,12 +89,12 @@ The project is being developed incrementally, with each phase introducing new ar
 
 The project follows a layered architecture where each layer has a single responsibility.
 
-| Layer | Responsibility |
-|--------|----------------|
-| Handler | HTTP request handling and response generation |
-| Service | Business logic and application rules |
-| Repository | Data access and persistence |
-| Database | Persistent storage |
+| Layer      | Responsibility                                |
+| ---------- | --------------------------------------------- |
+| Handler    | HTTP request handling and response generation |
+| Service    | Business logic and application rules          |
+| Repository | Data access and persistence                   |
+| Database   | Persistent storage                            |
 
 Dependencies flow inward while infrastructure concerns remain isolated from business logic.
 
@@ -172,20 +172,20 @@ payment-webhook-platform/
 
 # Development Roadmap
 
-| Phase | Status |
-|--------|:------:|
-| Project Foundation | ✅ |
-| Docker & PostgreSQL | ✅ |
-| Prisma Integration | ✅ |
-| Clean Architecture | ✅ |
-| Order Persistence | ✅ |
-| Payment Webhooks | 🚧 |
-| Signature Verification | ⏳ |
-| Idempotency | ⏳ |
-| Event Processing (SQS) | ⏳ |
-| AWS Deployment | ⏳ |
-| Monitoring & Logging | ⏳ |
-| Automated Testing | ⏳ |
+| Phase                  | Status |
+| ---------------------- | :----: |
+| Project Foundation     |   ✅   |
+| Docker & PostgreSQL    |   ✅   |
+| Prisma Integration     |   ✅   |
+| Clean Architecture     |   ✅   |
+| Order Persistence      |   ✅   |
+| Payment Webhooks       |   🚧   |
+| Signature Verification |   ⏳   |
+| Idempotency            |   ⏳   |
+| Event Processing (SQS) |   ⏳   |
+| AWS Deployment         |   ⏳   |
+| Monitoring & Logging   |   ⏳   |
+| Automated Testing      |   ⏳   |
 
 ---
 
@@ -201,6 +201,7 @@ The `docs/` directory contains project planning and technical documentation.
 - Architecture Decision Records
 - Deployment Guide
 - Development Roadmap
+
 ---
 
 # Learning Goals

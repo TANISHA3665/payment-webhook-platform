@@ -18,15 +18,15 @@ The primary objective is to design a backend that is maintainable, testable, sca
 
 The system is designed around the following principles:
 
-* Separation of Concerns
-* Single Responsibility Principle (SRP)
-* Dependency Injection
-* Dependency Inversion Principle (DIP)
-* Repository Pattern
-* Infrastructure Abstraction
-* Layered Architecture
-* Fail Fast Configuration
-* Explicit Dependencies
+- Separation of Concerns
+- Single Responsibility Principle (SRP)
+- Dependency Injection
+- Dependency Inversion Principle (DIP)
+- Repository Pattern
+- Infrastructure Abstraction
+- Layered Architecture
+- Fail Fast Configuration
+- Explicit Dependencies
 
 These principles allow the application to evolve while minimizing coupling between components.
 
@@ -69,9 +69,9 @@ Each layer has a clearly defined responsibility and communicates only with the l
 
 Responsibilities:
 
-* Receives HTTP requests.
-* Routes requests to AWS Lambda.
-* Provides an HTTP interface to the application.
+- Receives HTTP requests.
+- Routes requests to AWS Lambda.
+- Provides an HTTP interface to the application.
 
 The gateway is responsible only for request routing and does not contain business logic.
 
@@ -81,11 +81,11 @@ The gateway is responsible only for request routing and does not contain busines
 
 Responsibilities:
 
-* Parse incoming requests.
-* Validate request payloads.
-* Invoke the appropriate service.
-* Convert application responses into HTTP responses.
-* Return appropriate HTTP status codes.
+- Parse incoming requests.
+- Validate request payloads.
+- Invoke the appropriate service.
+- Convert application responses into HTTP responses.
+- Return appropriate HTTP status codes.
 
 The handler acts as the boundary between the external HTTP world and the application.
 
@@ -97,11 +97,11 @@ The handler does **not** contain business logic.
 
 Responsibilities:
 
-* Execute business rules.
-* Coordinate repositories.
-* Enforce application behavior.
-* Make business decisions.
-* Orchestrate workflows.
+- Execute business rules.
+- Coordinate repositories.
+- Enforce application behavior.
+- Make business decisions.
+- Orchestrate workflows.
 
 The service layer represents the core of the application.
 
@@ -113,10 +113,10 @@ It is independent of HTTP, databases, and cloud infrastructure.
 
 Responsibilities:
 
-* Retrieve data.
-* Persist data.
-* Execute database operations.
-* Translate domain objects into database operations.
+- Retrieve data.
+- Persist data.
+- Execute database operations.
+- Translate domain objects into database operations.
 
 Repositories do not make business decisions.
 
@@ -128,9 +128,9 @@ They simply provide access to persistent storage.
 
 Responsibilities:
 
-* Persist application data.
-* Maintain transactional consistency.
-* Store orders and future payment events.
+- Persist application data.
+- Maintain transactional consistency.
+- Store orders and future payment events.
 
 ---
 
@@ -182,10 +182,10 @@ No class creates its own dependencies.
 
 Benefits include:
 
-* loose coupling
-* easier testing
-* easier replacement of implementations
-* improved maintainability
+- loose coupling
+- easier testing
+- easier replacement of implementations
+- improved maintainability
 
 ---
 
@@ -195,10 +195,10 @@ Object creation is centralized in a single location.
 
 Responsibilities:
 
-* instantiate shared dependencies
-* wire application components
-* inject dependencies
-* configure infrastructure
+- instantiate shared dependencies
+- wire application components
+- inject dependencies
+- configure infrastructure
 
 The Composition Root is the only place where the application uses the `new` keyword to assemble the dependency graph.
 
@@ -293,10 +293,10 @@ Order
 
 Future domain entities:
 
-* PaymentEvent
-* WebhookEvent
-* Notification
-* PaymentAttempt
+- PaymentEvent
+- WebhookEvent
+- Notification
+- PaymentAttempt
 
 ---
 
@@ -340,19 +340,19 @@ Errors should be handled as close to their source as possible.
 
 Validation errors:
 
-* Handler
+- Handler
 
 Business rule violations:
 
-* Service
+- Service
 
 Database failures:
 
-* Repository
+- Repository
 
 Infrastructure failures:
 
-* Infrastructure layer
+- Infrastructure layer
 
 This keeps responsibilities clear and simplifies debugging.
 
@@ -374,11 +374,11 @@ This prevents runtime failures caused by incorrect configuration.
 
 The architecture is designed to support future scaling through:
 
-* Stateless AWS Lambda functions
-* Repository abstraction
-* Asynchronous processing with Amazon SQS
-* Event-driven workflows
-* Independent infrastructure components
+- Stateless AWS Lambda functions
+- Repository abstraction
+- Asynchronous processing with Amazon SQS
+- Event-driven workflows
+- Independent infrastructure components
 
 The layered architecture minimizes coupling, allowing individual components to evolve independently.
 
@@ -422,14 +422,14 @@ The introduction of message queues separates synchronous request processing from
 
 The selected architecture provides:
 
-* Clear separation of responsibilities.
-* Reduced coupling between components.
-* Improved testability.
-* Easier maintenance.
-* Infrastructure independence.
-* Better scalability.
-* Simpler debugging.
-* Support for future feature expansion.
+- Clear separation of responsibilities.
+- Reduced coupling between components.
+- Improved testability.
+- Easier maintenance.
+- Infrastructure independence.
+- Better scalability.
+- Simpler debugging.
+- Support for future feature expansion.
 
 ---
 

@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
-import { IOrderRepository, Order } from "../repositories/IOrderRepository";
-import { OrderStatus } from "../types/order/OrderStatus";
+import { IOrderRepository, Order } from "../repositories/order-repository.js";
+import { OrderStatus } from "../types/order/OrderStatus.js";
 
 export class OrderService {
   constructor(private repository: IOrderRepository) {}

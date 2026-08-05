@@ -22,12 +22,12 @@ The goal is to provide a clear engineering blueprint that enables consistent dev
 
 The system should:
 
-* Maintain clear separation between business logic and infrastructure.
-* Support independent testing of application components.
-* Allow infrastructure changes without affecting business logic.
-* Handle external events reliably.
-* Provide predictable error handling.
-* Support future cloud deployment.
+- Maintain clear separation between business logic and infrastructure.
+- Support independent testing of application components.
+- Allow infrastructure changes without affecting business logic.
+- Handle external events reliably.
+- Provide predictable error handling.
+- Support future cloud deployment.
 
 ---
 
@@ -39,10 +39,10 @@ The system should:
 
 Reasons:
 
-* Strong typing
-* Large ecosystem
-* Excellent support for backend services
-* Maintainable codebase
+- Strong typing
+- Large ecosystem
+- Excellent support for backend services
+- Maintainable codebase
 
 ---
 
@@ -52,10 +52,10 @@ Reasons:
 
 Reasons:
 
-* Reliable relational database
-* Strong consistency guarantees
-* Transaction support
-* Suitable for financial data
+- Reliable relational database
+- Strong consistency guarantees
+- Transaction support
+- Suitable for financial data
 
 ---
 
@@ -65,10 +65,10 @@ Reasons:
 
 Reasons:
 
-* Type-safe database access
-* Automated migrations
-* Excellent TypeScript support
-* Developer productivity
+- Type-safe database access
+- Automated migrations
+- Excellent TypeScript support
+- Developer productivity
 
 ---
 
@@ -78,9 +78,9 @@ Reasons:
 
 Reasons:
 
-* Runtime validation
-* Type inference
-* Centralized validation schemas
+- Runtime validation
+- Type inference
+- Centralized validation schemas
 
 ---
 
@@ -90,9 +90,9 @@ Reasons:
 
 Reasons:
 
-* Consistent development environment
-* Reproducible database setup
-* Easy onboarding
+- Consistent development environment
+- Reproducible database setup
+- Easy onboarding
 
 ---
 
@@ -198,10 +198,10 @@ const handler = new CreateOrderHandler(service);
 
 Benefits:
 
-* Easier testing
-* Lower coupling
-* Replaceable implementations
-* Explicit dependencies
+- Easier testing
+- Lower coupling
+- Replaceable implementations
+- Explicit dependencies
 
 ---
 
@@ -223,10 +223,10 @@ Order {
 
 The domain layer does not know about:
 
-* Prisma
-* PostgreSQL
-* AWS
-* HTTP requests
+- Prisma
+- PostgreSQL
+- AWS
+- HTTP requests
 
 ---
 
@@ -316,16 +316,16 @@ Validation responsibilities:
 
 Handler:
 
-* Parse request
-* Validate input format
+- Parse request
+- Validate input format
 
 Service:
 
-* Validate business rules
+- Validate business rules
 
 Repository:
 
-* Validate database operations
+- Validate database operations
 
 ---
 
@@ -337,15 +337,11 @@ Interface:
 
 ```ts
 interface OrderRepository {
+  create(order: Order): Promise<Order>;
 
-    create(order: Order): Promise<Order>;
+  findById(id: string): Promise<Order | null>;
 
-    findById(id: string): Promise<Order | null>;
-
-    updateStatus(
-        id: string,
-        status: OrderStatus
-    ): Promise<void>;
+  updateStatus(id: string, status: OrderStatus): Promise<void>;
 }
 ```
 
@@ -421,12 +417,12 @@ Database Update
 
 The webhook processor must:
 
-* Verify authenticity.
-* Validate payload structure.
-* Check event type.
-* Prevent duplicate processing.
-* Handle retries safely.
-* Update order state consistently.
+- Verify authenticity.
+- Validate payload structure.
+- Check event type.
+- Prevent duplicate processing.
+- Handle retries safely.
+- Update order state consistently.
 
 ---
 
@@ -529,9 +525,9 @@ Infrastructure layer.
 
 Focus:
 
-* Services
-* Business rules
-* Validation logic
+- Services
+- Business rules
+- Validation logic
 
 Dependencies are mocked.
 
@@ -551,8 +547,8 @@ Mock Repository
 
 Focus:
 
-* Repository behavior
-* Database operations
+- Repository behavior
+- Database operations
 
 Example:
 
@@ -588,11 +584,11 @@ Invalid configuration prevents application startup.
 
 The application must:
 
-* Never trust client payment status.
-* Verify webhook signatures.
-* Avoid storing sensitive payment information.
-* Validate every external input.
-* Protect environment variables.
+- Never trust client payment status.
+- Verify webhook signatures.
+- Avoid storing sensitive payment information.
+- Validate every external input.
+- Protect environment variables.
 
 ---
 
@@ -600,14 +596,14 @@ The application must:
 
 Potential improvements:
 
-* Outbox Pattern
-* Optimistic Locking
-* Distributed Tracing
-* Rate Limiting
-* Circuit Breakers
-* Dead Letter Queue
-* Event Replay
-* Metrics Dashboard
+- Outbox Pattern
+- Optimistic Locking
+- Distributed Tracing
+- Rate Limiting
+- Circuit Breakers
+- Dead Letter Queue
+- Event Replay
+- Metrics Dashboard
 
 ---
 

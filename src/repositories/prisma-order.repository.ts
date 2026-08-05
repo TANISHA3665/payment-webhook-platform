@@ -1,9 +1,27 @@
 import { PrismaClient } from "@prisma/client";
-import { IOrderRepository, Order } from "./IOrderRepository";
+import { IOrderRepository, Order } from "./order-repository.js";
+import { OrderStatus } from "../types/order/OrderStatus.js";
 
 export class PrismaOrderRepository implements IOrderRepository {
   constructor(private prisma: PrismaClient) {}
 
+  private toDomain(order: {
+    id: string;
+    amount: number;
+    currency: string;
+    status: string;
+    createdAt: Date;
+    updatedAt: Date;
+  }): Order {
+    return {
+      id: order.id,
+      amount: order.amount,
+      currency: order.currency,
+      status: order.status as OrderStatus,
+      createdAt: order.createdAt,
+      updatedAt: order.updatedAt,
+    };
+  }
   async save(order: Order): Promise<Order> {
     const createdOrder = await this.prisma.order.create({
       data: {
@@ -15,16 +33,10 @@ export class PrismaOrderRepository implements IOrderRepository {
       },
     });
 
-    return {
-      id: createdOrder.id,
-      amount: createdOrder.amount,
-      currency: createdOrder.currency,
-      status: createdOrder.status,
-      createdAt: createdOrder.createdAt,
-    };
+    return this.toDomain(createdOrder);
   }
 
-  async updateStatus(id: string, status: string): Promise<void> {
+  async updateStatus(id: string, status: OrderStatus): Promise<void> {
     await this.prisma.order.update({
       where: {
         id,
@@ -44,13 +56,7 @@ export class PrismaOrderRepository implements IOrderRepository {
       return undefined;
     }
 
-    return {
-      id: order.id,
-      amount: order.amount,
-      currency: order.currency,
-      status: order.status,
-      createdAt: order.createdAt,
-    };
+    return this.toDomain(order);
   }
 
   async getAll(): Promise<Order[]> {
@@ -60,12 +66,6 @@ export class PrismaOrderRepository implements IOrderRepository {
       },
     });
 
-    return orders.map((order) => ({
-      id: order.id,
-      amount: order.amount,
-      currency: order.currency,
-      status: order.status,
-      createdAt: order.createdAt,
-    }));
+    return orders.map((order) => this.toDomain(order));
   }
 }

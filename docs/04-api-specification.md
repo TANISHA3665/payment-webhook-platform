@@ -14,10 +14,10 @@ This document defines the API contracts for the Payment Webhook Platform.
 
 The API is responsible for:
 
-* Creating payment orders.
-* Retrieving order information.
-* Receiving payment provider webhook events.
-* Updating payment state through trusted external events.
+- Creating payment orders.
+- Retrieving order information.
+- Receiving payment provider webhook events.
+- Updating payment state through trusted external events.
 
 The API follows REST principles and uses JSON for request and response communication.
 
@@ -47,9 +47,9 @@ Currently, order APIs do not require authentication.
 
 Future versions may introduce:
 
-* API keys
-* JWT authentication
-* Merchant authentication
+- API keys
+- JWT authentication
+- Merchant authentication
 
 ---
 
@@ -59,9 +59,9 @@ Webhook endpoints do not use user authentication.
 
 Instead, requests are authenticated using:
 
-* Signature verification
-* Shared secret validation
-* Event verification
+- Signature verification
+- Shared secret validation
+- Event verification
 
 ---
 
@@ -131,9 +131,9 @@ Body:
 
 Must:
 
-* exist
-* be greater than zero
-* be a valid number
+- exist
+- be greater than zero
+- be a valid number
 
 Example:
 
@@ -159,8 +159,8 @@ Invalid:
 
 Must:
 
-* exist
-* be a supported currency code
+- exist
+- be a supported currency code
 
 Example:
 
@@ -508,13 +508,13 @@ Return success
 
 Possible future additions:
 
-* Merchant authentication
-* API versioning
-* Pagination
-* Rate limiting
-* Refund APIs
-* Payment history
-* Webhook replay APIs
+- Merchant authentication
+- API versioning
+- Pagination
+- Rate limiting
+- Refund APIs
+- Payment history
+- Webhook replay APIs
 
 ---
 

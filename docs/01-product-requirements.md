@@ -40,14 +40,14 @@ Merchant applications require a reliable mechanism to synchronize payment inform
 
 The platform should be capable of:
 
-* creating payment orders
-* persisting payment information
-* receiving webhook events
-* verifying webhook authenticity
-* preventing duplicate processing
-* updating order status safely
-* publishing asynchronous events
-* supporting reliable background processing
+- creating payment orders
+- persisting payment information
+- receiving webhook events
+- verifying webhook authenticity
+- preventing duplicate processing
+- updating order status safely
+- publishing asynchronous events
+- supporting reliable background processing
 
 ---
 
@@ -55,13 +55,13 @@ The platform should be capable of:
 
 The primary goals of this project are:
 
-* Design a maintainable backend architecture.
-* Demonstrate production-inspired payment processing.
-* Separate business logic from infrastructure concerns.
-* Handle asynchronous communication through webhooks.
-* Prevent duplicate event processing using idempotency.
-* Prepare the application for cloud-native deployment.
-* Showcase backend engineering best practices suitable for production systems.
+- Design a maintainable backend architecture.
+- Demonstrate production-inspired payment processing.
+- Separate business logic from infrastructure concerns.
+- Handle asynchronous communication through webhooks.
+- Prevent duplicate event processing using idempotency.
+- Prepare the application for cloud-native deployment.
+- Showcase backend engineering best practices suitable for production systems.
 
 ---
 
@@ -69,15 +69,15 @@ The primary goals of this project are:
 
 The following capabilities are intentionally excluded from the initial implementation:
 
-* User authentication
-* Merchant dashboards
-* Payment UI
-* Customer accounts
-* Refund processing
-* Subscription billing
-* Multi-currency exchange
-* Payment gateway SDK integration
-* PCI-compliant card processing
+- User authentication
+- Merchant dashboards
+- Payment UI
+- Customer accounts
+- Refund processing
+- Subscription billing
+- Multi-currency exchange
+- Payment gateway SDK integration
+- PCI-compliant card processing
 
 These features may be added in future iterations but are not required to demonstrate the architectural goals of the project.
 
@@ -89,10 +89,10 @@ These features may be added in future iterations but are not required to demonst
 
 The platform shall:
 
-* Create new payment orders.
-* Persist orders in PostgreSQL.
-* Retrieve order information.
-* Maintain payment status.
+- Create new payment orders.
+- Persist orders in PostgreSQL.
+- Retrieve order information.
+- Maintain payment status.
 
 ---
 
@@ -100,13 +100,13 @@ The platform shall:
 
 The platform shall:
 
-* Receive webhook notifications.
-* Validate incoming webhook payloads.
-* Verify webhook authenticity.
-* Process successful payment events.
-* Process failed payment events.
-* Prevent duplicate processing.
-* Ignore unsupported events.
+- Receive webhook notifications.
+- Validate incoming webhook payloads.
+- Verify webhook authenticity.
+- Process successful payment events.
+- Process failed payment events.
+- Prevent duplicate processing.
+- Ignore unsupported events.
 
 ---
 
@@ -114,9 +114,9 @@ The platform shall:
 
 The platform shall:
 
-* Publish payment events.
-* Support asynchronous processing.
-* Enable background workers.
+- Publish payment events.
+- Support asynchronous processing.
+- Enable background workers.
 
 ---
 
@@ -124,9 +124,9 @@ The platform shall:
 
 The platform shall:
 
-* Load configuration from environment variables.
-* Validate configuration during startup.
-* Fail fast when configuration is invalid.
+- Load configuration from environment variables.
+- Validate configuration during startup.
+- Fail fast when configuration is invalid.
 
 ---
 
@@ -136,18 +136,18 @@ The platform should satisfy the following quality attributes.
 
 ## Reliability
 
-* Support duplicate webhook deliveries.
-* Ensure consistent order state.
-* Recover safely from failures.
+- Support duplicate webhook deliveries.
+- Ensure consistent order state.
+- Recover safely from failures.
 
 ---
 
 ## Maintainability
 
-* Follow layered architecture.
-* Separate business logic from infrastructure.
-* Use dependency injection.
-* Support modular development.
+- Follow layered architecture.
+- Separate business logic from infrastructure.
+- Use dependency injection.
+- Support modular development.
 
 ---
 
@@ -155,9 +155,9 @@ The platform should satisfy the following quality attributes.
 
 The architecture should support future scaling through:
 
-* serverless compute
-* asynchronous processing
-* queue-based communication
+- serverless compute
+- asynchronous processing
+- queue-based communication
 
 ---
 
@@ -165,10 +165,10 @@ The architecture should support future scaling through:
 
 The platform should:
 
-* verify webhook signatures
-* validate request payloads
-* avoid exposing sensitive configuration
-* isolate infrastructure concerns
+- verify webhook signatures
+- validate request payloads
+- avoid exposing sensitive configuration
+- isolate infrastructure concerns
 
 ---
 
@@ -176,9 +176,9 @@ The platform should:
 
 The platform should provide:
 
-* structured logs
-* meaningful error messages
-* traceable request flow
+- structured logs
+- meaningful error messages
+- traceable request flow
 
 ---
 
@@ -192,14 +192,14 @@ Business logic should remain independently testable through dependency injection
 
 The project will be considered successful when it can:
 
-* Create payment orders.
-* Persist data using PostgreSQL.
-* Process webhook events.
-* Reject invalid webhook requests.
-* Ignore duplicate webhook deliveries.
-* Publish asynchronous events.
-* Be deployed successfully on AWS.
-* Demonstrate clean architecture and production engineering practices.
+- Create payment orders.
+- Persist data using PostgreSQL.
+- Process webhook events.
+- Reject invalid webhook requests.
+- Ignore duplicate webhook deliveries.
+- Publish asynchronous events.
+- Be deployed successfully on AWS.
+- Demonstrate clean architecture and production engineering practices.
 
 ---
 
@@ -207,10 +207,10 @@ The project will be considered successful when it can:
 
 This project assumes:
 
-* Payment providers communicate through HTTP webhooks.
-* Payment providers may retry failed webhook deliveries.
-* External systems cannot be trusted without verification.
-* Orders transition through predefined payment states.
+- Payment providers communicate through HTTP webhooks.
+- Payment providers may retry failed webhook deliveries.
+- External systems cannot be trusted without verification.
+- Orders transition through predefined payment states.
 
 ---
 
@@ -218,13 +218,13 @@ This project assumes:
 
 Potential implementation risks include:
 
-* Duplicate webhook processing
-* Race conditions
-* Invalid webhook payloads
-* Configuration errors
-* Database connectivity failures
-* Infrastructure failures
-* Partial processing failures
+- Duplicate webhook processing
+- Race conditions
+- Invalid webhook payloads
+- Configuration errors
+- Database connectivity failures
+- Infrastructure failures
+- Partial processing failures
 
 The architecture should mitigate these risks wherever possible.
 
@@ -234,12 +234,12 @@ The architecture should mitigate these risks wherever possible.
 
 The project is intentionally designed using:
 
-* TypeScript
-* AWS Lambda
-* PostgreSQL
-* Prisma ORM
-* Docker
-* Zod
+- TypeScript
+- AWS Lambda
+- PostgreSQL
+- Prisma ORM
+- Docker
+- Zod
 
 These technologies provide strong typing, maintainability, portability, and cloud-native compatibility.
 
@@ -249,17 +249,17 @@ These technologies provide strong typing, maintainability, portability, and clou
 
 Potential future improvements include:
 
-* Multiple payment providers
-* Refund workflows
-* Dead Letter Queues (DLQ)
-* Event replay
-* Distributed tracing
-* Metrics dashboards
-* Audit logging
-* Optimistic locking
-* Role-based access control
-* CI/CD pipeline
-* Blue-green deployments
+- Multiple payment providers
+- Refund workflows
+- Dead Letter Queues (DLQ)
+- Event replay
+- Distributed tracing
+- Metrics dashboards
+- Audit logging
+- Optimistic locking
+- Role-based access control
+- CI/CD pipeline
+- Blue-green deployments
 
 ---
 
@@ -267,15 +267,15 @@ Potential future improvements include:
 
 The completed project will include:
 
-* Backend API
-* PostgreSQL persistence
-* Webhook processing
-* Event-driven architecture
-* AWS deployment
-* Documentation
-* Architecture diagrams
-* Automated tests
-* Production-oriented repository structure
+- Backend API
+- PostgreSQL persistence
+- Webhook processing
+- Event-driven architecture
+- AWS deployment
+- Documentation
+- Architecture diagrams
+- Automated tests
+- Production-oriented repository structure
 
 ---
 

@@ -12,11 +12,11 @@ This document describes the database architecture of the Payment Webhook Platfor
 
 The database design focuses on:
 
-* maintaining payment consistency
-* tracking payment lifecycle
-* handling duplicate webhook events
-* supporting auditability
-* enabling future scalability
+- maintaining payment consistency
+- tracking payment lifecycle
+- handling duplicate webhook events
+- supporting auditability
+- enabling future scalability
 
 The design separates business entities such as orders, payments, and webhook events to accurately model real-world payment workflows.
 
@@ -30,11 +30,11 @@ The design separates business entities such as orders, payments, and webhook eve
 
 Reasons:
 
-* ACID transactions
-* Strong consistency guarantees
-* Relational data modeling
-* Reliable financial data handling
-* Mature indexing and query capabilities
+- ACID transactions
+- Strong consistency guarantees
+- Relational data modeling
+- Reliable financial data handling
+- Mature indexing and query capabilities
 
 ---
 
@@ -44,10 +44,10 @@ Reasons:
 
 Reasons:
 
-* Type-safe database queries
-* Schema-driven migrations
-* Strong TypeScript integration
-* Improved developer productivity
+- Type-safe database queries
+- Schema-driven migrations
+- Strong TypeScript integration
+- Improved developer productivity
 
 ---
 
@@ -313,10 +313,10 @@ Stores incoming payment provider events.
 
 This table provides:
 
-* idempotency support
-* event history
-* debugging capability
-* audit trail
+- idempotency support
+- event history
+- debugging capability
+- audit trail
 
 ---
 
@@ -438,9 +438,9 @@ Stores asynchronous tasks triggered by system events.
 
 Examples:
 
-* payment confirmation email
-* SMS notification
-* analytics event
+- payment confirmation email
+- SMS notification
+- analytics event
 
 ---
 
@@ -619,12 +619,12 @@ SUCCESS → PENDING
 
 Possible database improvements:
 
-* Partition webhook events by date
-* Add read replicas
-* Add audit event storage
-* Add payment reconciliation tables
-* Add database monitoring
-* Add archival strategy
+- Partition webhook events by date
+- Add read replicas
+- Add audit event storage
+- Add payment reconciliation tables
+- Add database monitoring
+- Add archival strategy
 
 ---
 
@@ -632,10 +632,10 @@ Possible database improvements:
 
 The database design models a realistic payment processing workflow by separating:
 
-* business orders
-* payment attempts
-* external webhook events
-* processing history
-* asynchronous tasks
+- business orders
+- payment attempts
+- external webhook events
+- processing history
+- asynchronous tasks
 
 This design supports reliability, traceability, idempotency, and future system growth.

@@ -14,9 +14,9 @@ This document records important architectural decisions made during the developm
 
 The purpose of ADRs is to capture:
 
-* why a decision was made
-* what alternatives were considered
-* what trade-offs were accepted
+- why a decision was made
+- what alternatives were considered
+- what trade-offs were accepted
 
 This prevents decisions from being forgotten as the system evolves.
 
@@ -46,12 +46,12 @@ Use TypeScript as the primary backend language.
 
 ## Reasons
 
-* Static type checking
-* Better developer experience
-* Reduced runtime errors
-* Improved maintainability
-* Strong ecosystem support
-* Excellent integration with Node.js
+- Static type checking
+- Better developer experience
+- Reduced runtime errors
+- Improved maintainability
+- Strong ecosystem support
+- Excellent integration with Node.js
 
 ---
 
@@ -61,9 +61,9 @@ Use TypeScript as the primary backend language.
 
 Rejected because:
 
-* fewer compile-time guarantees
-* easier introduction of runtime bugs
-* less safety in large codebases
+- fewer compile-time guarantees
+- easier introduction of runtime bugs
+- less safety in large codebases
 
 ---
 
@@ -89,11 +89,11 @@ Use PostgreSQL for persistent data storage.
 
 ## Reasons
 
-* ACID transactions
-* Strong relational modeling
-* Reliable consistency
-* Mature ecosystem
-* Excellent support for financial workflows
+- ACID transactions
+- Strong relational modeling
+- Reliable consistency
+- Mature ecosystem
+- Excellent support for financial workflows
 
 ---
 
@@ -103,9 +103,9 @@ Use PostgreSQL for persistent data storage.
 
 Rejected for the primary payment workflow because:
 
-* relational consistency is important
-* transactions and relationships are central
-* payment data benefits from structured modeling
+- relational consistency is important
+- transactions and relationships are central
+- payment data benefits from structured modeling
 
 MongoDB could still be suitable for specific document-based workloads.
 
@@ -133,11 +133,11 @@ Use Prisma as the database access layer.
 
 ## Reasons
 
-* Type-safe queries
-* Schema-based migrations
-* Excellent TypeScript support
-* Reduced boilerplate
-* Improved developer experience
+- Type-safe queries
+- Schema-based migrations
+- Excellent TypeScript support
+- Reduced boilerplate
+- Improved developer experience
 
 ---
 
@@ -147,9 +147,9 @@ Use Prisma as the database access layer.
 
 Rejected because:
 
-* more repetitive code
-* increased risk of query mistakes
-* less type safety
+- more repetitive code
+- increased risk of query mistakes
+- less type safety
 
 ---
 
@@ -203,10 +203,10 @@ Infrastructure
 
 ## Reasons
 
-* Business logic remains independent
-* Easier testing
-* Better maintainability
-* Infrastructure can change without rewriting core logic
+- Business logic remains independent
+- Easier testing
+- Better maintainability
+- Infrastructure can change without rewriting core logic
 
 ---
 
@@ -216,9 +216,9 @@ Infrastructure
 
 Rejected because:
 
-* mixes responsibilities
-* harder to test
-* creates tight coupling
+- mixes responsibilities
+- harder to test
+- creates tight coupling
 
 ---
 
@@ -245,13 +245,13 @@ Use constructor-based dependency injection.
 ## Example
 
 ```ts
-new OrderService(repository)
+new OrderService(repository);
 ```
 
 instead of:
 
 ```ts
-new OrderService()
+new OrderService();
 ```
 
 creating its own repository internally.
@@ -260,10 +260,10 @@ creating its own repository internally.
 
 ## Reasons
 
-* Explicit dependencies
-* Easier mocking
-* Better testing
-* Reduced coupling
+- Explicit dependencies
+- Easier mocking
+- Better testing
+- Reduced coupling
 
 ---
 
@@ -307,9 +307,9 @@ PrismaOrderRepository
 
 Allows:
 
-* database replacement
-* easier testing
-* cleaner business logic
+- database replacement
+- easier testing
+- cleaner business logic
 
 ---
 
@@ -319,8 +319,8 @@ Allows:
 
 Rejected because:
 
-* couples business logic to infrastructure
-* harder to test
+- couples business logic to infrastructure
+- harder to test
 
 ---
 
@@ -346,10 +346,10 @@ Use Docker Compose for local infrastructure.
 
 ## Reasons
 
-* Same database setup across machines
-* Easy onboarding
-* Reproducible environments
-* Simple cleanup
+- Same database setup across machines
+- Easy onboarding
+- Reproducible environments
+- Simple cleanup
 
 ---
 
@@ -359,8 +359,8 @@ Use Docker Compose for local infrastructure.
 
 Rejected because:
 
-* environment differences
-* setup complexity
+- environment differences
+- setup complexity
 
 ---
 
@@ -386,10 +386,10 @@ Use webhook-based communication.
 
 ## Reasons
 
-* Near real-time updates
-* Lower infrastructure cost
-* Event-driven architecture
-* Standard payment integration pattern
+- Near real-time updates
+- Lower infrastructure cost
+- Event-driven architecture
+- Standard payment integration pattern
 
 ---
 
@@ -399,9 +399,9 @@ Use webhook-based communication.
 
 Rejected because:
 
-* unnecessary API calls
-* slower updates
-* higher cost
+- unnecessary API calls
+- slower updates
+- higher cost
 
 ---
 
@@ -419,9 +419,9 @@ Some operations should not block payment processing.
 
 Examples:
 
-* sending notifications
-* analytics
-* audit processing
+- sending notifications
+- analytics
+- audit processing
 
 ---
 
@@ -437,10 +437,10 @@ Amazon SQS
 
 ## Reasons
 
-* Decouples services
-* Improves reliability
-* Handles spikes
-* Enables retries
+- Decouples services
+- Improves reliability
+- Handles spikes
+- Enables retries
 
 ---
 
@@ -458,9 +458,9 @@ External data cannot be trusted.
 
 Sources include:
 
-* API requests
-* payment webhooks
-* environment variables
+- API requests
+- payment webhooks
+- environment variables
 
 ---
 
@@ -476,9 +476,9 @@ Zod
 
 ## Reasons
 
-* Prevent invalid data
-* Fail early
-* Improve reliability
+- Prevent invalid data
+- Fail early
+- Improve reliability
 
 ---
 
@@ -486,10 +486,10 @@ Zod
 
 The architecture decisions of this project prioritize:
 
-* maintainability
-* reliability
-* scalability
-* testability
-* clear separation of responsibilities
+- maintainability
+- reliability
+- scalability
+- testability
+- clear separation of responsibilities
 
 Each decision is made with future system growth in mind, allowing the platform to evolve from a simple backend service into a production-oriented distributed system.

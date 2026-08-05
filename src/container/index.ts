@@ -1,8 +1,8 @@
-import { prisma } from "../lib/prisma";
-import { PrismaOrderRepository } from "../repositories/PrismaOrderRepository";
+import { prisma } from "../lib/prisma.js";
+import { PrismaOrderRepository } from "../repositories/prisma-order.repository.js";
 
-import { OrderService } from "../services/order.service";
-import { CreateOrderHandler } from "../handlers/createOrder";
+import { OrderService } from "../services/order.service.js";
+import { CreateOrderHandler } from "../handlers/createOrder.js";
 
 const orderRepository = new PrismaOrderRepository(prisma);
 const orderService = new OrderService(orderRepository);

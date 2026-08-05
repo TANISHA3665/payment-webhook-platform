@@ -1,4 +1,4 @@
-import { OrderStatus } from "../types/order/OrderStatus";
+import { OrderStatus } from "../types/order/OrderStatus.js";
 
 export interface Order {
   id: string;
@@ -6,6 +6,7 @@ export interface Order {
   currency: string;
   status: OrderStatus;
   createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface IOrderRepository {

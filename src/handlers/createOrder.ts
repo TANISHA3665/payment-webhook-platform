@@ -1,7 +1,7 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from "aws-lambda";
 
-import { createOrderSchema } from "../validators/order.validator";
-import { OrderService } from "../services/order.service";
+import { createOrderSchema } from "../validators/order.validator.js";
+import { OrderService } from "../services/order.service.js";
 
 export class CreateOrderHandler {
   constructor(private orderService: OrderService) {}
