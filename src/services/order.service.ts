@@ -1,5 +1,6 @@
 import { randomUUID } from "crypto";
 import { IOrderRepository, Order } from "../repositories/IOrderRepository";
+import { OrderStatus } from "../types/order/OrderStatus";
 
 export class OrderService {
   constructor(private repository: IOrderRepository) {}
@@ -9,7 +10,7 @@ export class OrderService {
       id: randomUUID(),
       amount,
       currency,
-      status: "PENDING",
+      status: OrderStatus.PENDING,
       createdAt: new Date(),
     };
 
