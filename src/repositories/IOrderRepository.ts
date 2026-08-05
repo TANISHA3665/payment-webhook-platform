@@ -1,13 +1,17 @@
+import { OrderStatus } from "../types/order/OrderStatus";
+
 export interface Order {
   id: string;
   amount: number;
   currency: string;
-  status: string;
+  status: OrderStatus;
   createdAt: Date;
 }
 
 export interface IOrderRepository {
   save(order: Order): Promise<Order>;
+
+  updateStatus(id: string, status: OrderStatus): Promise<void>;
 
   findById(id: string): Promise<Order | undefined>;
 
