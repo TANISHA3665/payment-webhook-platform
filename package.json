@@ -17,7 +17,9 @@
   "type": "commonjs",
   "dependencies": {
     "@aws-lambda-powertools/logger": "^2.34.0",
+    "@prisma/client": "^6.19.3",
     "dotenv": "^17.4.2",
+    "prisma": "^6.19.3",
     "zod": "^4.4.3"
   },
   "devDependencies": {
