@@ -8,11 +8,37 @@ datasource db {
 }
 
 model Order {
-  id         String   @id @default(uuid())
-  amount     Float
-  currency   String
-  status     String
-  createdAt  DateTime @default(now())
-
+  id        String    @id @default(uuid())
+  amount    Float
+  currency  String
+  status    String
+  payments  Payment[]
+  createdAt DateTime  @default(now())
+updatedAt DateTime @default(now()) @updatedAt
   @@map("orders")
+}
+
+model Payment {
+  id                String   @id @default(uuid())
+  orderId           String
+  provider          String
+  providerPaymentId String?
+  amount            Float
+  status            String
+  order             Order    @relation(fields: [orderId], references: [id])
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("payments")
+}
+
+model WebHookEvent {
+  id        String   @id @default(uuid())
+  eventId   String   @unique
+  eventtype String
+  payload   Json
+  status    String
+  createdAt DateTime @default(now())
+
+  @@map("webhook_events")
 }
