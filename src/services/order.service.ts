@@ -1,9 +1,13 @@
 import { randomUUID } from "crypto";
-import { IOrderRepository, Order } from "../repositories/order-repository.js";
+import { IOrderRepository } from "../repositories/order-repository.js";
 import { OrderStatus } from "../types/order/OrderStatus.js";
-
+import { Order } from "../types/order/Order.js";
+import { PaymentService } from "./payment.service.js";
 export class OrderService {
-  constructor(private repository: IOrderRepository) {}
+  constructor(
+    private orderRepository: IOrderRepository,
+    private paymentService: PaymentService,
+  ) {}
 
   async createOrder(amount: number, currency: string): Promise<Order> {
     const order: Order = {
@@ -12,10 +16,18 @@ export class OrderService {
       currency,
       status: OrderStatus.PENDING,
       createdAt: new Date(),
+      updatedAt: new Date(),
     };
 
-    await this.repository.save(order);
+    const savedOrder = await this.orderRepository.save(order);
 
-    return order;
+    await this.paymentService.createPayment(
+      savedOrder.id,
+      "demo-provider",
+      savedOrder.amount,
+      savedOrder.currency,
+    );
+
+    return savedOrder;
   }
 }

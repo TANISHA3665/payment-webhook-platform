@@ -1,18 +1,16 @@
-export interface PaymentRepository {
-  create(payment: {
-    orderId: string;
-    provider: string;
-    amount: number;
-    currency: string;
-    status: string;
-    providerPaymentId?: string;
-  }): Promise<void>;
+import { Payment } from "../types/payment/Payment.js";
+import { PaymentStatus } from "../types/payment/PaymentStatus.js";
 
-  findById(id: string): Promise<any | null>;
+export interface IPaymentRepository {
+  save(payment: Payment): Promise<Payment>;
+
+  findById(id: string): Promise<Payment | undefined>;
+
+  findByOrderId(orderId: string): Promise<Payment[]>;
 
   updateStatus(
     id: string,
-    status: string,
+    status: PaymentStatus,
     providerPaymentId?: string,
   ): Promise<void>;
 }

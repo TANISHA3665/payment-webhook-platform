@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
-import { IOrderRepository, Order } from "./order-repository.js";
+import { IOrderRepository } from "./order-repository.js";
 import { OrderStatus } from "../types/order/OrderStatus.js";
+import { Order } from "../types/order/Order.js";
 
 export class PrismaOrderRepository implements IOrderRepository {
   constructor(private prisma: PrismaClient) {}

@@ -24,6 +24,7 @@ model Payment {
   provider          String
   providerPaymentId String?
   amount            Float
+  currency          String
   status            String
   order             Order    @relation(fields: [orderId], references: [id])
   createdAt         DateTime @default(now())

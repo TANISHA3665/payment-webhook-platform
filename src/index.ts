@@ -1,4 +1,4 @@
-import { createOrderHandler } from "./container";
+import { createOrderHandler } from "./container/index.js";
 
 export const handler = createOrderHandler.handle.bind(createOrderHandler);
 
