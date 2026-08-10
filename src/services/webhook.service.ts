@@ -5,7 +5,7 @@ import { IPaymentRepository } from "../repositories/payment.repository.js";
 import { IOrderRepository } from "../repositories/order.repository.js";
 import { WebhookPayload } from "../types/webhook/WebhookPayload.js";
 import { WebhookStatus } from "../types/webhook/WebhookStatus.js";
-
+import { OrderStatus } from "../types/order/OrderStatus.js";
 export class WebhookService{
     constructor(
     private webhookRepository: IWebhookRepository,
@@ -45,16 +45,16 @@ export class WebhookService{
         }
     }
 
-    private getOrderStatus(paymentStatus: string): string {
+    private getOrderStatus(paymentStatus: string): OrderStatus {
         switch(paymentStatus) {
             case "SUCCESS":
-                return "PAID";
+                return OrderStatus.SUCCESS;
             
             case "FAILED":
-                return "PAYMENT_FAILED";
+                return OrderStatus.FAILED;
 
             default:
-                return "PENDING";
+                return OrderStatus.FAILED;
         }
     }
 }
