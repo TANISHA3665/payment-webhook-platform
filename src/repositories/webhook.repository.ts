@@ -6,5 +6,7 @@ export interface IWebhookRepository {
 
   findByEventId(eventId: string): Promise<Webhook | undefined>;
 
+  getOrCreate(webhook: Webhook): Promise<Webhook>;
+
   updateStatus(id: string, status: WebhookStatus): Promise<void>;
 }

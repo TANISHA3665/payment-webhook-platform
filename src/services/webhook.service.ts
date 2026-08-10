@@ -15,15 +15,8 @@ export class WebhookService{
     ) {}
 
     async processWebhook(payload: WebhookPayload): Promise<void> {
-        const existingWebhook = await this.webhookRepository.findByEventId(payload.eventId);
 
-        if(existingWebhook) {
-            if(existingWebhook.status === WebhookStatus.PROCESSED) {
-                return;
-            }
-        }
-
-        const webhook = existingWebhook ?? await this.webhookRepository.save({
+        const webhook = await this.webhookRepository.getOrCreate({
             id: randomUUID(),
             eventId: payload.eventId,
             eventType: payload.eventType,
@@ -32,6 +25,10 @@ export class WebhookService{
             createdAt: new Date(),
             updatedAt: new Date(),
         });
+
+        if(webhook.status === WebhookStatus.PROCESSED) {
+            return;
+        }
 
         await this.unitOfWork.execute(async ({payments, orders, webhooks}) => {
             await payments.updateStatus(

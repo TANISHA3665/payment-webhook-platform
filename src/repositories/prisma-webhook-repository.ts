@@ -48,6 +48,31 @@ export class PrismaWebhookRepository implements IWebhookRepository {
     return this.toDomain(webhook);
   }
 
+  async getOrCreate(webhook: Webhook): Promise<Webhook> {
+    const existingWebhook = await this.findByEventId(webhook.eventId);
+
+    if(existingWebhook){
+      return existingWebhook;
+    }
+
+    try {
+      return await this.save(webhook);
+    } catch (error) {
+      if(
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === "P2002"
+      ) {
+        const existingWebhook = await this.findByEventId(webhook.eventId);
+
+        if(existingWebhook) {
+          return existingWebhook;
+        }
+      }
+
+      throw error;
+    }
+  }
+
   async updateStatus(id: string, status: WebhookStatus): Promise<void> {
     await this.prisma.webhook.update({
       where: {
