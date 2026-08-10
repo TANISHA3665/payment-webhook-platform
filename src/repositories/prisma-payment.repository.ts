@@ -3,9 +3,10 @@ import { PrismaClient } from "@prisma/client";
 import { IPaymentRepository } from "./payment.repository.js";
 import { Payment } from "../types/payment/Payment.js";
 import { PaymentStatus } from "../types/payment/PaymentStatus.js";
+import { PrismaTransaction } from "../lib/prisma.types.js";
 
 export class PrismaPaymentRepository implements IPaymentRepository {
-  constructor(private prisma: PrismaClient) {}
+  constructor(private prisma: PrismaClient | PrismaTransaction) {}
 
   private toDomain(payment: {
     id: string;

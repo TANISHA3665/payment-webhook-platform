@@ -2,9 +2,10 @@ import { PrismaClient } from "@prisma/client";
 import { IOrderRepository } from "./order.repository.js";
 import { OrderStatus } from "../types/order/OrderStatus.js";
 import { Order } from "../types/order/Order.js";
+import { PrismaTransaction } from "../lib/prisma.types.js";
 
 export class PrismaOrderRepository implements IOrderRepository {
-  constructor(private prisma: PrismaClient) {}
+  constructor(private prisma: PrismaClient | PrismaTransaction) {}
 
   private toDomain(order: {
     id: string;
