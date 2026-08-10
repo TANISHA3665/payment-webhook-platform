@@ -14,7 +14,8 @@ model Order {
   status    String
   payments  Payment[]
   createdAt DateTime  @default(now())
-updatedAt DateTime @default(now()) @updatedAt
+  updatedAt DateTime @default(now()) @updatedAt
+  
   @@map("orders")
 }
 
@@ -33,13 +34,14 @@ model Payment {
   @@map("payments")
 }
 
-model WebHookEvent {
+model Webhook{
   id        String   @id @default(uuid())
   eventId   String   @unique
-  eventtype String
+  eventType String
   payload   Json
   status    String
   createdAt DateTime @default(now())
-
+  updatedAt DateTime @default(now()) @updatedAt
+  
   @@map("webhook_events")
 }

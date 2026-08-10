@@ -60,6 +60,16 @@ export class PrismaPaymentRepository implements IPaymentRepository {
     status: PaymentStatus,
     providerPaymentId?: string,
   ): Promise<void> {
-    throw new Error("Not implemented");
+    await this.prisma.payment.update({
+      where: {
+        id,
+      },
+      data: {
+        status,
+        ...(providerPaymentId && {
+          providerPaymentId,
+        }),
+      },
+    });
   }
 }

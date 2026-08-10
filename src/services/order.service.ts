@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import { IOrderRepository } from "../repositories/order-repository.js";
+import { IOrderRepository } from "../repositories/order.repository.js";
 import { OrderStatus } from "../types/order/OrderStatus.js";
 import { Order } from "../types/order/Order.js";
 import { PaymentService } from "./payment.service.js";

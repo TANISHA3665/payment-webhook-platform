@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { IOrderRepository } from "./order-repository.js";
+import { IOrderRepository } from "./order.repository.js";
 import { OrderStatus } from "../types/order/OrderStatus.js";
 import { Order } from "../types/order/Order.js";
 
