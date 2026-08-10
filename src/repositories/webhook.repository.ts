@@ -9,4 +9,6 @@ export interface IWebhookRepository {
   getOrCreate(webhook: Webhook): Promise<Webhook>;
 
   updateStatus(id: string, status: WebhookStatus): Promise<void>;
+
+  claimForProcessing(id: string): Promise<boolean>;
 }

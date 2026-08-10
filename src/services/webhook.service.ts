@@ -30,22 +30,38 @@ export class WebhookService{
             return;
         }
 
-        await this.unitOfWork.execute(async ({payments, orders, webhooks}) => {
-            await payments.updateStatus(
-                payload.paymentId,
-                payload.status
-            );
+        const claimed = await this.webhookRepository.claimForProcessing(webhook.id);
 
-            await orders.updateStatus(
-                payload.orderId,
-                this.getOrderStatus(payload.status)
-            );
+        if(!claimed) {
+            return;
+        }
 
-            await webhooks.updateStatus(
+        try {
+            await this.unitOfWork.execute(async ({payments, orders, webhooks}) => {
+                await payments.updateStatus(
+                    payload.paymentId,
+                    payload.status
+                );
+
+                await orders.updateStatus(
+                    payload.orderId,
+                    this.getOrderStatus(payload.status)
+                );
+
+                await webhooks.updateStatus(
+                    webhook.id,
+                    WebhookStatus.PROCESSED
+                );
+            });
+        } catch (error) {
+            // Return the webhook to RECEIVED so itcan be retried.
+            await this.webhookRepository.updateStatus(
                 webhook.id,
-                WebhookStatus.PROCESSED
+                WebhookStatus.RECEIVED
             );
-        });
+
+            throw error;
+        }
     }
 
     private getOrderStatus(paymentStatus: PaymentStatus): OrderStatus {

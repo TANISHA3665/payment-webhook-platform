@@ -83,4 +83,18 @@ export class PrismaWebhookRepository implements IWebhookRepository {
       },
     });
   }
+
+  async claimForProcessing(id: string): Promise<boolean> {
+    const result = await this.prisma.webhook.updateMany({
+      where: {
+        id,
+        status: WebhookStatus.RECEIVED,
+      },
+      data: {
+        status: WebhookStatus.PROCESSING,
+      },
+    });
+
+    return result.count === 1;
+  }
 }
