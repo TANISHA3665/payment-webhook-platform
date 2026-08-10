@@ -6,11 +6,12 @@ import { IOrderRepository } from "../repositories/order.repository.js";
 import { WebhookPayload } from "../types/webhook/WebhookPayload.js";
 import { WebhookStatus } from "../types/webhook/WebhookStatus.js";
 import { OrderStatus } from "../types/order/OrderStatus.js";
+import { IUnitOfWork } from "../repositories/unit-of-work.js";
+import { PaymentStatus } from "../types/payment/PaymentStatus.js";
 export class WebhookService{
     constructor(
-    private webhookRepository: IWebhookRepository,
-    private paymentRepository: IPaymentRepository,
-    private orderRepository: IOrderRepository
+        private unitOfWork: IUnitOfWork,
+        private webhookRepository: IWebhookRepository,
     ) {}
 
     async processWebhook(payload: WebhookPayload): Promise<void> {
@@ -32,29 +33,34 @@ export class WebhookService{
             updatedAt: new Date(),
         });
 
-        try {
-            await this.paymentRepository.updateStatus(payload.paymentId, payload.status);
+        await this.unitOfWork.execute(async ({payments, orders, webhooks}) => {
+            await payments.updateStatus(
+                payload.paymentId,
+                payload.status
+            );
 
-            await this.orderRepository.updateStatus(payload.orderId, this.getOrderStatus(payload.status));
+            await orders.updateStatus(
+                payload.orderId,
+                this.getOrderStatus(payload.status)
+            );
 
-            await this.webhookRepository.updateStatus(webhook.id, WebhookStatus.PROCESSED);
-        } catch (error) {
-            await this.webhookRepository.updateStatus(webhook.id, WebhookStatus.FAILED);
-
-            throw error;
-        }
+            await webhooks.updateStatus(
+                webhook.id,
+                WebhookStatus.PROCESSED
+            );
+        });
     }
 
-    private getOrderStatus(paymentStatus: string): OrderStatus {
+    private getOrderStatus(paymentStatus: PaymentStatus): OrderStatus {
         switch(paymentStatus) {
-            case "SUCCESS":
+            case PaymentStatus.SUCCESS:
                 return OrderStatus.SUCCESS;
             
-            case "FAILED":
+            case PaymentStatus.FAILED:
                 return OrderStatus.FAILED;
 
             default:
-                return OrderStatus.FAILED;
+                return OrderStatus.PENDING;
         }
     }
 }

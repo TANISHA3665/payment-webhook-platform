@@ -5,7 +5,7 @@ import { Webhook } from "../types/webhook/Webhook.js";
 import { WebhookStatus } from "../types/webhook/WebhookStatus.js";
 import { WebhookPayload } from "../types/webhook/WebhookPayload.js";
 import { PrismaTransaction } from "../lib/prisma.types.js";
-export class PrimsaWebhookRepository implements IWebhookRepository {
+export class PrismaWebhookRepository implements IWebhookRepository {
   constructor(private prisma: PrismaClient | PrismaTransaction) {}
 
   private toDomain(webhook: PrismaWebHook): Webhook {
