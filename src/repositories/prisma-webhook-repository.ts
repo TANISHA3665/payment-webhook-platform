@@ -41,7 +41,7 @@ export class PrismaWebhookRepository implements IWebhookRepository {
       },
     });
 
-    if(!webhook) {
+    if (!webhook) {
       return undefined;
     }
 
@@ -51,20 +51,20 @@ export class PrismaWebhookRepository implements IWebhookRepository {
   async getOrCreate(webhook: Webhook): Promise<Webhook> {
     const existingWebhook = await this.findByEventId(webhook.eventId);
 
-    if(existingWebhook){
+    if (existingWebhook) {
       return existingWebhook;
     }
 
     try {
       return await this.save(webhook);
     } catch (error) {
-      if(
+      if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2002"
       ) {
         const existingWebhook = await this.findByEventId(webhook.eventId);
 
-        if(existingWebhook) {
+        if (existingWebhook) {
           return existingWebhook;
         }
       }

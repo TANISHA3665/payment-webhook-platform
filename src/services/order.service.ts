@@ -23,7 +23,6 @@ export class OrderService {
 
     await this.paymentService.createPayment(
       savedOrder.id,
-      "demo-provider",
       savedOrder.amount,
       savedOrder.currency,
     );

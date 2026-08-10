@@ -8,25 +8,25 @@ import { IPaymentRepository } from "../../repositories/payment.repository.js";
 import { IWebhookRepository } from "../../repositories/webhook.repository.js";
 
 export class PrismaUnitOfWork implements IUnitOfWork {
-    constructor(private prisma: PrismaClient) {}
+  constructor(private prisma: PrismaClient) {}
 
-    async execute<T>(
-        work: (repositories: {
-            orders: IOrderRepository;
-            payments: IPaymentRepository;
-            webhooks: IWebhookRepository;
-        }) => Promise<T>
-    ): Promise<T> {
-        return this.prisma.$transaction(async (tx) => {
-            const orders = new PrismaOrderRepository(tx);
-            const payments = new PrismaPaymentRepository(tx);
-            const webhooks = new PrismaWebhookRepository(tx);
+  async execute<T>(
+    work: (repositories: {
+      orders: IOrderRepository;
+      payments: IPaymentRepository;
+      webhooks: IWebhookRepository;
+    }) => Promise<T>,
+  ): Promise<T> {
+    return this.prisma.$transaction(async (tx) => {
+      const orders = new PrismaOrderRepository(tx);
+      const payments = new PrismaPaymentRepository(tx);
+      const webhooks = new PrismaWebhookRepository(tx);
 
-            return work({
-                orders,
-                payments,
-                webhooks,
-            });
-        });
-    }
+      return work({
+        orders,
+        payments,
+        webhooks,
+      });
+    });
+  }
 }

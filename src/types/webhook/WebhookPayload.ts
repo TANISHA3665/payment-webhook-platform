@@ -5,5 +5,5 @@ export interface WebhookPayload {
   eventType: string;
   orderId: string;
   paymentId: string;
-  status: PaymentStatus
+  status: PaymentStatus;
 }
